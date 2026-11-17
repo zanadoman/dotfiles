@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+exec llama-server \
+    -c 262144 \
+    -ub 1024 \
+    -ctk q8_0 \
+    -ctv q8_0 \
+    -lm none \
+    -fitt 512 \
+    -hf byteshape/Qwen3.6-35B-A3B-GGUF:Qwen3.6-35B-A3B-Q4_K_S-4.22bpw \
+    --temp 1.0 \
+    --top-k 20 \
+    --min-p 0.0 \
+    --spec-type ngram-mod \
+    --no-mmproj-offload \
+    -a clanker \
+    --tools all \
+    --api-key clanker \
+    --reasoning-budget 32768
