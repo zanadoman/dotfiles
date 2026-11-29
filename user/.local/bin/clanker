@@ -8,13 +8,17 @@ exec llama-server \
     -ctv q8_0 \
     -lm none \
     -fitt 512 \
-    -hf byteshape/Qwen3.6-35B-A3B-GGUF:Qwen3.6-35B-A3B-Q4_K_S-4.22bpw \
-    --temp 1.0 \
     --top-k 20 \
     --min-p 0.0 \
     --spec-type ngram-mod \
     --no-mmproj-offload \
-    -a clanker \
     --tools all \
     --api-key clanker \
-    --reasoning-budget 32768
+    --models-max 1 \
+    --reasoning-budget 32768 \
+    --models-preset /dev/stdin << 'INI'
+[Tiel-Coder-35B-A3B]
+hf-repo = peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF:IQ4_XS
+[Cyber-Tiel-Coder-35B-A3B]
+hf-repo = peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF:IQ4_XS
+INI

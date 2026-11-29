@@ -53,12 +53,14 @@ hl.on("hyprland.start", function()
     hl.exec_cmd "brightnessctl s 25%"
     hl.exec_cmd "hyprsunset -t 5500"
     hl.exec_cmd "swaybg -i $HOME/.config/hypr/wallpaper.jpg"
-    hl.exec_cmd "gsettings set org.gnome.desktop.interface gtk-theme Tokyonight-Dark"
+    hl.exec_cmd "gsettings set org.gnome.desktop.interface gtk-theme Tokyonight-B-MB-Dark"
     hl.exec_cmd "gsettings set org.gnome.desktop.interface icon-theme TokyoNight-SE"
     hl.exec_cmd "gsettings set org.gnome.desktop.interface font-name 'Hack Nerd Font 10'"
     hl.exec_cmd "gsettings set org.gnome.desktop.interface cursor-theme ArcMidnight-cursors"
+    hl.exec_cmd "gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'"
     hl.exec_cmd "waybar"
     hl.exec_cmd "nm-applet"
+    hl.exec_cmd "blueman-applet"
 end)
 
 hl.config {
@@ -121,8 +123,8 @@ hl.bind(mod .. " + E", hl.dsp.layout "togglesplit")
 hl.bind(mod .. " + F", hl.dsp.window.fullscreen { mode = "maximized" })
 hl.bind("F11", hl.dsp.window.fullscreen { mode = "fullscreen" })
 hl.bind(mod .. " + B", hl.dsp.exec_cmd "$BROWSER")
-hl.bind("PRINT", hl.dsp.exec_cmd "grimshot")
-hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd "grimshot")
+hl.bind("PRINT", hl.dsp.exec_cmd "killall slurp; slurp -b 00000000 -c 27a1b9 | grim -g - - | wl-copy")
+hl.bind(mod .. " + SHIFT + S", hl.dsp.exec_cmd "killall slurp; slurp -b 00000000 -c 27a1b9 | grim -g - - | wl-copy")
 
 hl.bind(mod .. " + LEFT", function()
     local workspace = hl.get_active_special_workspace()
@@ -215,3 +217,7 @@ hl.window_rule { match = { class = "nm-connection-editor" }, float = true, opaci
 hl.window_rule { match = { class = "nm-applet" }, opacity = 0.95 }
 hl.window_rule { match = { class = "Emulator" }, float = true, border_size = 0, rounding = 0 }
 hl.workspace_rule { workspace = "special:magic", gaps_out = 50, layout = "scrolling" }
+hl.workspace_rule { workspace = "special:magic", gaps_out = 50, layout = "scrolling" }
+
+hl.bind(mod .. " + C", hl.dsp.workspace.toggle_special "claude")
+hl.window_rule { match = { workspace = "special:claude" }, float = true, size = { "monitor_w * 0.66", "monitor_h * 0.66" } }

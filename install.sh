@@ -13,6 +13,8 @@ xargs yay -S --needed --noconfirm < "$SCRIPT_DIR/pkgs.txt"
 pacman -Qdtq | sudo pacman -Rns - || true
 pacman -Qq > "$SCRIPT_DIR/pkgs.lock"
 
+sudo systemctl enable --now bluetooth
+
 cp -r "$SCRIPT_DIR/user/." "$HOME"
 git config --global user.signingkey "$HOME/.ssh/id_ed25519"
 

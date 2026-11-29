@@ -13,6 +13,7 @@ alsa-plugins
 alsa-topology-conf
 alsa-ucm-conf
 amd-ucode
+anydesk-bin
 aom
 appstream
 aquamarine
@@ -34,6 +35,8 @@ bash
 binutils
 bison
 blas
+blueman
+bluez
 bluez-libs
 boost-libs
 brightnessctl
@@ -502,7 +505,6 @@ lsb-release
 lsof
 lua
 lua51-lpeg
-lua54
 luajit
 lv2
 lz4
@@ -584,6 +586,7 @@ perl-error
 perl-mailtools
 perl-timedate
 php
+pi
 pinentry
 pipewire
 pipewire-alsa
@@ -608,7 +611,6 @@ python-cairo
 python-gobject
 python-prettytable
 python-pyaml
-python-pyelftools
 python-wcwidth
 python-yaml
 qrencode

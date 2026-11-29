@@ -1,4 +1,4 @@
-for _, shell in ipairs { "fish", "bash", "zsh", "sh" } do
+for _, shell in ipairs { "bash", "sh" } do
     shell = vim.fn.exepath(shell)
     if shell ~= "" then
         vim.o.shell = "\"" .. shell .. "\""
