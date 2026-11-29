@@ -13,7 +13,7 @@ xargs yay -S --needed --noconfirm < "$SCRIPT_DIR/pkgs.txt"
 pacman -Qdtq | sudo pacman -Rns - || true
 pacman -Qq > "$SCRIPT_DIR/pkgs.lock"
 
-sudo systemctl enable --now bluetooth
+sudo systemctl enable bluetooth
 
 cp -r "$SCRIPT_DIR/user/." "$HOME"
 git config --global user.signingkey "$HOME/.ssh/id_ed25519"
@@ -23,3 +23,4 @@ cargo install bevy_brp_mcp@0.22.10 --locked
 cargo install dioxus-cli@0.7.10 --locked
 
 chsh -s "$(command -v fish)"
+reboot
