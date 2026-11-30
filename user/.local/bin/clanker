@@ -2,7 +2,6 @@
 set -euo pipefail
 
 exec llama-server \
-    -c 262144 \
     -ub 1024 \
     -ctk q8_0 \
     -ctv q8_0 \
@@ -15,10 +14,17 @@ exec llama-server \
     --tools all \
     --api-key clanker \
     --models-max 1 \
-    --reasoning-budget 32768 \
     --models-preset /dev/stdin << 'INI'
-[Tiel-Coder-35B-A3B]
-hf-repo = peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF:IQ4_XS
-[Cyber-Tiel-Coder-35B-A3B]
-hf-repo = peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF:IQ4_XS
+[*]
+dedup-cache-models = true
+ctx-size = 262144
+reasoning-budget = 32768
+[peculiar-ragdoll/Sharp-Spark-X2.6]
+ctx-size = 65536
+hf = peculiar-ragdoll/Sharp-Spark-X2.6-4B-GGUF:Q4_K_XL
+reasoning-budget = 8192
+[peculiar-ragdoll/Tiel-Coder]
+hf = peculiar-ragdoll/Tiel-Coder-35B-A3B-GGUF:IQ4_XS
+[peculiar-ragdoll/Cyber-Tiel-Coder]
+hf = peculiar-ragdoll/Cyber-Tiel-Coder-35B-A3B-GGUF:IQ4_XS
 INI

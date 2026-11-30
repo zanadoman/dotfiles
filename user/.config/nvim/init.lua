@@ -64,6 +64,7 @@ vim.api.nvim_create_user_command("Xargs", function(opts)
     end
 end, { nargs = "+" })
 
+vim.filetype.add { extension = { h = "c" } }
 for pattern, commentstring in pairs { wgsl = "// %s" } do
     vim.api.nvim_create_autocmd("FileType", {
         callback = function(ev) vim.bo[ev.buf].commentstring = commentstring end,
@@ -100,7 +101,7 @@ end
 
 if vim.fn.exepath "curl" ~= "" and vim.fn.exepath "tar" ~= "" and vim.fn.exepath "tree-sitter" ~= "" then
     vim.pack.add { "https://github.com/nvim-treesitter/nvim-treesitter" }
-    local languages = { "blade", "dart", "lua", "php", "rust", "wgsl" }
+    local languages = { "blade", "c", "dart", "lua", "php", "rust", "wgsl" }
     require "nvim-treesitter".install(languages)
     vim.api.nvim_create_autocmd("FileType", { callback = function() vim.treesitter.start() end, pattern = languages })
     vim.lsp.semantic_tokens.enable(false)
@@ -117,6 +118,10 @@ do
     require "mason".setup()
     require "mason-lspconfig".setup { ensure_installed = { "lua_ls", "rust_analyzer" } }
     vim.lsp.config("*", { capabilities = vim.lsp.protocol.make_client_capabilities() })
+    if vim.fn.exepath "clangd" ~= "" then
+        vim.lsp.config("clangd", { cmd = { "clangd", "--header-insertion=never" } })
+        vim.lsp.enable "clangd"
+    end
     vim.lsp.config("lua_ls", { settings = { Lua = { diagnostics = { globals = { "vim" } } } } })
     vim.lsp.config("rust_analyzer", { settings = { ["rust-analyzer"] = { check = { command = "clippy" } } } })
     if vim.fn.exepath "dart" ~= "" then vim.lsp.enable "dartls" end
@@ -167,9 +172,4 @@ do
             vim.keymap.set("n", "<Leader>hq", gitsigns.setqflist, { buf = bufnr })
         end
     }
-end
-
-if vim.fn.exepath "claude" ~= "" then
-    vim.pack.add { "https://github.com/coder/claudecode.nvim" }
-    require "claudecode".setup { terminal = { provider = "none" }, diff_opts = { open_in_new_tab = true } }
 end
