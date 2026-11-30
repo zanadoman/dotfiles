@@ -1,0 +1,69 @@
+{
+  "providers": {
+    "llama.cpp": {
+      "modelOverrides": {
+        "peculiar-ragdoll/Sharp-Spark-X2.6": {
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "minimal": null,
+            "low": "low",
+            "medium": null,
+            "high": "high"
+          },
+          "compat": {
+            "thinkingFormat": "chat-template",
+            "chatTemplateKwargs": {
+              "enable_thinking": {
+                "$var": "thinking.enabled"
+              },
+              "reasoning_effort": {
+                "$var": "thinking.effort"
+              }
+            },
+            "thinkingTokenBudgetField": "thinking_budget_tokens"
+          }
+        },
+        "peculiar-ragdoll/Tiel-Coder": {
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "minimal": null,
+            "low": "low",
+            "high": "high"
+          },
+          "compat": {
+            "thinkingFormat": "chat-template",
+            "chatTemplateKwargs": {
+              "enable_thinking": {
+                "$var": "thinking.enabled"
+              },
+              "reasoning_effort": {
+                "$var": "thinking.effort"
+              }
+            },
+            "thinkingTokenBudgetField": "thinking_budget_tokens"
+          }
+        },
+        "peculiar-ragdoll/Cyber-Tiel-Coder": {
+          "reasoning": true,
+          "thinkingLevelMap": {
+            "minimal": null,
+            "low": "low",
+            "high": "high"
+          },
+          "compat": {
+            "thinkingFormat": "chat-template",
+            "chatTemplateKwargs": {
+              "enable_thinking": {
+                "$var": "thinking.enabled"
+              },
+              "reasoning_effort": {
+                "$var": "thinking.effort"
+              }
+            },
+            "thinkingTokenBudgetField": "thinking_budget_tokens"
+          }
+        }
+      }
+    }
+  }
+}
