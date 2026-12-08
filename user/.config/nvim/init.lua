@@ -65,7 +65,7 @@ vim.api.nvim_create_user_command("Xargs", function(opts)
 end, { nargs = "+" })
 
 vim.filetype.add { extension = { h = "c" } }
-for pattern, commentstring in pairs { wgsl = "// %s" } do
+for pattern, commentstring in pairs { c = "/* %s */", wgsl = "// %s" } do
     vim.api.nvim_create_autocmd("FileType", {
         callback = function(ev) vim.bo[ev.buf].commentstring = commentstring end,
         pattern = pattern
@@ -101,7 +101,7 @@ end
 
 if vim.fn.exepath "curl" ~= "" and vim.fn.exepath "tar" ~= "" and vim.fn.exepath "tree-sitter" ~= "" then
     vim.pack.add { "https://github.com/nvim-treesitter/nvim-treesitter" }
-    local languages = { "blade", "c", "dart", "lua", "php", "rust", "wgsl" }
+    local languages = { "blade", "c", "cpp", "dart", "lua", "php", "rust", "wgsl" }
     require "nvim-treesitter".install(languages)
     vim.api.nvim_create_autocmd("FileType", { callback = function() vim.treesitter.start() end, pattern = languages })
     vim.lsp.semantic_tokens.enable(false)
