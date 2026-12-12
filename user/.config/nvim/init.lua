@@ -1,7 +1,7 @@
 for _, shell in ipairs { "bash", "sh" } do
     shell = vim.fn.exepath(shell)
     if shell ~= "" then
-        vim.o.shell = "\"" .. shell .. "\""
+        vim.o.shell = shell:find " " and ("\"" .. shell .. "\"") or shell
         vim.o.shellcmdflag = "-c"
         vim.o.shellslash = true
         vim.o.shellxquote = ""
@@ -11,7 +11,7 @@ end
 
 vim.o.autocomplete = true
 vim.o.clipboard = "unnamedplus"
-vim.o.completeopt = "fuzzy,menuone,noinsert,nosort"
+vim.o.completeopt = "fuzzy,menuone,noinsert,nosort,preselect"
 vim.o.cursorline = true
 vim.o.expandtab = true
 vim.o.exrc = true
@@ -26,6 +26,7 @@ vim.o.shiftwidth = 4
 vim.o.showmode = false
 vim.o.showtabline = 2
 vim.o.signcolumn = "yes"
+vim.o.softtabstop = -1
 vim.o.splitbelow = true
 vim.o.splitright = true
 vim.o.swapfile = false
@@ -34,13 +35,15 @@ vim.o.timeoutlen = 500
 vim.o.undofile = true
 vim.o.winborder = "rounded"
 vim.o.wrap = false
-vim.api.nvim_create_autocmd("FileType", { callback = function() vim.o.shiftwidth = 2 end, pattern = "dart" })
+vim.api.nvim_create_autocmd("FileType", { callback = function(ev) vim.bo[ev.buf].shiftwidth = 2 end, pattern = "dart" })
 
 vim.g.mapleader = " "
 vim.keymap.set("i", "<C-f>", function() return vim.fn.pumvisible() == 0 and "<C-f>" or "<C-y>" end, { expr = true })
 vim.keymap.set("i", "<C-y>", function() return vim.fn.pumvisible() == 0 and "<C-y>" or "<C-e><C-y>" end, { expr = true })
 vim.keymap.set("i", "<CR>", function() return vim.fn.pumvisible() == 0 and "<CR>" or "<C-e><CR>" end, { expr = true })
-vim.keymap.set("i", "<Down>", function() return vim.fn.pumvisible() == 0 and "<Down>" or "<C-e><Down>" end, { expr = true })
+vim.keymap.set("i", "<Down>", function() return vim.fn.pumvisible() == 0 and "<Down>" or "<C-e><Down>" end, {
+    expr = true
+})
 vim.keymap.set("i", "<Up>", function() return vim.fn.pumvisible() == 0 and "<Up>" or "<C-e><Up>" end, { expr = true })
 vim.keymap.set("n", "<C-w>dq", vim.diagnostic.setqflist)
 vim.keymap.set("n", "<Leader>", function() end)
@@ -51,8 +54,9 @@ vim.keymap.set("n", "yow", function() vim.o.wrap = not vim.o.wrap end)
 vim.keymap.set("t", "<Esc><Esc>", "<Cmd>stopinsert<CR>")
 
 local function bclose(cmd, bang)
-    cmd = cmd .. (bang and "!" or "")
-    if not pcall(vim.cmd, "bprevious | " .. cmd .. " #") then vim.cmd(cmd) end
+    cmd = cmd .. (bang and "!" or "") .. " " .. vim.api.nvim_get_current_buf()
+    if not bang and vim.bo.modified then return vim.cmd(cmd) end
+    if not pcall(vim.cmd, "bprevious | " .. cmd) then vim.cmd(cmd) end
 end
 vim.api.nvim_create_user_command("Bdelete", function(opts) bclose("bdelete", opts.bang) end, { bang = true })
 vim.api.nvim_create_user_command("Bwipeout", function(opts) bclose("bwipeout", opts.bang) end, { bang = true })
@@ -64,8 +68,7 @@ vim.api.nvim_create_user_command("Xargs", function(opts)
     end
 end, { nargs = "+" })
 
-vim.filetype.add { extension = { h = "c" } }
-for pattern, commentstring in pairs { c = "/* %s */", wgsl = "// %s" } do
+for pattern, commentstring in pairs { wgsl = "// %s" } do
     vim.api.nvim_create_autocmd("FileType", {
         callback = function(ev) vim.bo[ev.buf].commentstring = commentstring end,
         pattern = pattern
@@ -101,9 +104,12 @@ end
 
 if vim.fn.exepath "curl" ~= "" and vim.fn.exepath "tar" ~= "" and vim.fn.exepath "tree-sitter" ~= "" then
     vim.pack.add { "https://github.com/nvim-treesitter/nvim-treesitter" }
-    local languages = { "blade", "c", "cpp", "dart", "lua", "php", "rust", "wgsl" }
+    local languages = { "blade", "dart", "php", "rust", "wgsl" }
     require "nvim-treesitter".install(languages)
-    vim.api.nvim_create_autocmd("FileType", { callback = function() vim.treesitter.start() end, pattern = languages })
+    vim.api.nvim_create_autocmd("FileType", {
+        callback = function() pcall(vim.treesitter.start) end,
+        pattern = languages
+    })
     vim.lsp.semantic_tokens.enable(false)
 end
 
@@ -111,17 +117,12 @@ do vim.pack.add { "https://github.com/MeanderingProgrammer/render-markdown.nvim"
 
 do
     vim.pack.add {
-        "https://github.com/williamboman/mason.nvim",
+        "https://github.com/mason-org/mason.nvim",
         "https://github.com/neovim/nvim-lspconfig",
-        "https://github.com/williamboman/mason-lspconfig.nvim"
+        "https://github.com/mason-org/mason-lspconfig.nvim"
     }
     require "mason".setup()
     require "mason-lspconfig".setup { ensure_installed = { "lua_ls", "rust_analyzer" } }
-    vim.lsp.config("*", { capabilities = vim.lsp.protocol.make_client_capabilities() })
-    if vim.fn.exepath "clangd" ~= "" then
-        vim.lsp.config("clangd", { cmd = { "clangd", "--header-insertion=never" } })
-        vim.lsp.enable "clangd"
-    end
     vim.lsp.config("lua_ls", { settings = { Lua = { diagnostics = { globals = { "vim" } } } } })
     vim.lsp.config("rust_analyzer", { settings = { ["rust-analyzer"] = { check = { command = "clippy" } } } })
     if vim.fn.exepath "dart" ~= "" then vim.lsp.enable "dartls" end
@@ -131,7 +132,7 @@ do
                 vim.lsp.completion.enable(true, ev.data.client_id, ev.buf, { autotrigger = true })
                 vim.bo[ev.buf].complete = "o"
             end
-        end,
+        end
     })
 end
 
@@ -152,14 +153,18 @@ do
         on_attach = function(bufnr)
             vim.keymap.set("n", "]c", function()
                 if vim.wo.diff then vim.cmd.normal { "]c", bang = true } else gitsigns.nav_hunk "next" end
-            end)
+            end, { buf = bufnr })
             vim.keymap.set("n", "[c", function()
-                if vim.wo.diff then vim.cmd.normal { "]c", bang = true } else gitsigns.nav_hunk "prev" end
-            end)
+                if vim.wo.diff then vim.cmd.normal { "[c", bang = true } else gitsigns.nav_hunk "prev" end
+            end, { buf = bufnr })
             vim.keymap.set("n", "<Leader>hs", gitsigns.stage_hunk, { buf = bufnr })
             vim.keymap.set("n", "<Leader>hr", gitsigns.reset_hunk, { buf = bufnr })
-            vim.keymap.set("v", "<Leader>hs", function() gitsigns.stage_hunk { vim.fn.line ".", vim.fn.line "v" } end)
-            vim.keymap.set("v", "<Leader>hr", function() gitsigns.reset_hunk { vim.fn.line ".", vim.fn.line "v" } end)
+            vim.keymap.set("v", "<Leader>hs", function()
+                gitsigns.stage_hunk { vim.fn.line ".", vim.fn.line "v" }
+            end, { buf = bufnr })
+            vim.keymap.set("v", "<Leader>hr", function()
+                gitsigns.reset_hunk { vim.fn.line ".", vim.fn.line "v" }
+            end, { buf = bufnr })
             vim.keymap.set("n", "<Leader>hS", gitsigns.stage_buffer, { buf = bufnr })
             vim.keymap.set("n", "<Leader>hR", gitsigns.reset_buffer, { buf = bufnr })
             vim.keymap.set("n", "<Leader>hb", gitsigns.blame_line, { buf = bufnr })
