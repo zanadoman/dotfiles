@@ -51,7 +51,6 @@ ca-certificates-utils
 cairo
 cairomm
 cairomm-1.16
-cccl
 cfitsio
 chromium
 claude-code
@@ -63,7 +62,6 @@ coreutils
 cpio
 cppdap
 cryptsetup
-cuda
 curl
 dav1d
 db5.3
@@ -127,9 +125,6 @@ gegl
 gettext
 gexiv2-common
 gflags
-ggml
-ggml-cuda
-ggml-vulkan
 giflib
 gimp
 git
@@ -180,6 +175,7 @@ gzip
 harfbuzz
 hdf5
 hicolor-icon-theme
+hidapi
 highway
 hsa-rocr
 hwdata
@@ -497,7 +493,6 @@ linux-firmware-radeon
 linux-firmware-realtek
 linux-firmware-ti
 linux-firmware-whence
-llama-cpp
 llvm-libs
 lm_sensors
 lmdb
@@ -533,7 +528,6 @@ msgpack-c
 mtdev
 muparser
 mypaint-brushes
-nccl
 ncurses
 neovim
 nettle
@@ -556,7 +550,6 @@ nvidia-open
 nvidia-utils
 onetbb
 oniguruma
-opencl-nvidia
 openexr
 openh264
 openjpeg2
@@ -640,6 +633,7 @@ rustup
 sbc
 sbctl
 sdbus-cpp
+sdl3
 seatd
 sed
 semver

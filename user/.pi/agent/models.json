@@ -1,69 +1,35 @@
 {
+  "$schema": "https://pi.dev/schemas/models.schema.json",
   "providers": {
-    "llama.cpp": {
-      "modelOverrides": {
-        "peculiar-ragdoll/Sharp-Spark-X2.6": {
+    "clanker": {
+      "baseUrl": "http://127.0.0.1:9931/v1",
+      "apiKey": "clanker",
+      "api": "openai-completions",
+      "models": [
+        {
+          "id": "clanker",
           "reasoning": true,
           "thinkingLevelMap": {
+            "off": "off",
             "minimal": null,
-            "low": "low",
             "medium": null,
-            "high": "high"
+            "xhigh": "xhigh"
           },
-          "compat": {
-            "thinkingFormat": "chat-template",
-            "chatTemplateKwargs": {
-              "enable_thinking": {
-                "$var": "thinking.enabled"
-              },
-              "reasoning_effort": {
-                "$var": "thinking.effort"
-              }
-            },
-            "thinkingTokenBudgetField": "thinking_budget_tokens"
-          }
-        },
-        "peculiar-ragdoll/Tiel-Coder": {
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "minimal": null,
-            "low": "low",
-            "high": "high"
-          },
-          "compat": {
-            "thinkingFormat": "chat-template",
-            "chatTemplateKwargs": {
-              "enable_thinking": {
-                "$var": "thinking.enabled"
-              },
-              "reasoning_effort": {
-                "$var": "thinking.effort"
-              }
-            },
-            "thinkingTokenBudgetField": "thinking_budget_tokens"
-          }
-        },
-        "peculiar-ragdoll/Cyber-Tiel-Coder": {
-          "reasoning": true,
-          "thinkingLevelMap": {
-            "minimal": null,
-            "low": "low",
-            "high": "high"
-          },
-          "compat": {
-            "thinkingFormat": "chat-template",
-            "chatTemplateKwargs": {
-              "enable_thinking": {
-                "$var": "thinking.enabled"
-              },
-              "reasoning_effort": {
-                "$var": "thinking.effort"
-              }
-            },
-            "thinkingTokenBudgetField": "thinking_budget_tokens"
+          "input": [
+            "text",
+            "image"
+          ],
+          "contextWindow": 262144,
+          "maxTokens": 262144,
+          "samplingParamsByThinkingLevel": {
+            "off": {
+              "temperature": 0.7,
+              "top_p": 0.8,
+              "presence_penalty": 1.5
+            }
           }
         }
-      }
+      ]
     }
   }
 }

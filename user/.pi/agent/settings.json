@@ -1,0 +1,20 @@
+{
+  "$schema": "https://pi.dev/schemas/settings.schema.json",
+  "lastChangelogVersion": "1.10.0",
+  "packages": [
+    {
+      "source": "git:github.com/ilovepixelart/pi-code",
+      "extensions": [
+        "extensions/background-bash.ts",
+        "extensions/claude-rules.ts",
+        "extensions/context-imports.ts",
+        "extensions/mcp/**",
+        "extensions/monitor.ts",
+        "extensions/question.ts",
+        "extensions/skills.ts",
+        "extensions/subagent/**",
+        "extensions/web.ts"
+      ]
+    }
+  ]
+}
