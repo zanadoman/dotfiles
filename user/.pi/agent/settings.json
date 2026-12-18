@@ -12,6 +12,7 @@
         "extensions/monitor.ts",
         "extensions/question.ts",
         "extensions/skills.ts",
+        "extensions/status-line.ts",
         "extensions/subagent/**",
         "extensions/web.ts"
       ]

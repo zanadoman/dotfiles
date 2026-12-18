@@ -1,13 +1,13 @@
 {
   "$schema": "https://pi.dev/schemas/models.schema.json",
   "providers": {
-    "clanker": {
-      "baseUrl": "http://127.0.0.1:9931/v1",
-      "apiKey": "clanker",
+    "vega": {
+      "baseUrl": "https://vega.sentinelpi.hu/v1",
+      "apiKey": "sk-vega",
       "api": "openai-completions",
       "models": [
         {
-          "id": "clanker",
+          "id": "vega",
           "reasoning": true,
           "thinkingLevelMap": {
             "off": "off",
