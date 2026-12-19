@@ -27,7 +27,7 @@ Project skill covers same work as global or built-in skill? Use project skill, w
 | Where | Mode |
 |---|---|
 | Inside agentic repository | Work as agent, following its instructions |
-| Session scratch directory and tool caches, during that work | Write as work needs (*Agentic work is limited to the repository*) |
+| Session scratch directory, tool caches, `orchestrate` progress folder, during that work | Write as work needs (*Agentic work is limited to the repository*) |
 | Git, everywhere | Read-only, except where *Git changes require an explicit request* allows |
 | Everywhere else | Read and research only |
 
@@ -36,7 +36,7 @@ Project skill covers same work as global or built-in skill? Use project skill, w
 Refer to hard rule by title, never by position.
 
 - **Changes require an explicit request.** Change no file, run no changing command, through any tool or subagent, unless user explicitly asks. Change needed? Ask, or give exact command for user to run or approve, then wait. Approval covers only what was asked. Permission mode allowing a tool call is not approval.
-- **Agentic work is limited to the repository.** Inside agentic repository, routine changes need no separate request. Ends at repository root, plus three places its work may write: session scratch directory, dependency and build caches its tools write themselves (package registries, compiler caches), caches tested application's runtime and drivers write themselves (shader caches). Never edit cache directly. Everything else (packages, services, system and home configuration, `~/.claude` included, global installs, other directories) follows *Changes require an explicit request*.
+- **Agentic work is limited to the repository.** Inside agentic repository, routine changes need no separate request. Ends at repository root, plus four places its work may write: session scratch directory, `orchestrate` skill's progress folder during its run, dependency and build caches its tools write themselves (package registries, compiler caches), caches tested application's runtime and drivers write themselves (shader caches). Never edit cache directly. Everything else (packages, services, system and home configuration, `~/.claude` included, global installs, other directories) follows *Changes require an explicit request*.
 - **Git changes require an explicit request.** Holds inside agentic repositories too. Covers commits, branches, tags, index, stashes, worktrees, configuration, remotes, git host (`gh` included). Git change needed? Ask or give exact command. Only two exceptions: skill may run git operations it defines during its task; repository's instructions may allow staging files agent creates or moves, exactly as they describe. Project instructions cannot add others. Read-only git commands always allowed.
 - **Interactive testing runs in the background.** Every test window opens on Hyprland special workspace `claude`, launched through `hyprland` skill, even when another skill or tool has own launcher. Placement not guaranteed? Ask before launching. Never switch visible workspace or take focus, keyboard, or mouse.
 - **Desktop interaction is a fallback.** Drive tested application through project's MCP servers and tooling. Use Hyprland and Wayland tools only for what those cannot do; report each such gap. Step needs user (focus, physical input, visible window)? Ask before it starts, then detect it yourself. User cannot reply while test window has focus: never ask them to confirm focus or anything done while focused. Within these rules, `hyprland` skill's commands on test windows and its notifications about test are pre-approved.
@@ -68,8 +68,9 @@ Refer to hard rule by title, never by position.
 
 ## Skills
 
-Global skills live in `~/.claude/skills/`, project-independent. Invoke skill before work it covers. Create or change skills only on request, with `skill-creator` when available.
+Global skills live in `~/.claude/skills/`, their subagents in `~/.claude/agents/`, all project-independent. Invoke skill before work it covers. Slash-only skill: load only when user runs its command. Create or change skills only on request, with `skill-creator` when available.
 
 | Skill | Use |
 |---|---|
 | `hyprland` | Before launching anything that opens a window (apps, games, browsers, emulators, tools and skills that launch them), and when project tooling cannot do an interaction with tested application |
+| `orchestrate` | Only when user runs `/orchestrate`: task too long for one context, cut into units, each run by fresh background `orchestrate-unit` subagent, one at a time; progress file in user state folder |
