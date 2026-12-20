@@ -3,7 +3,7 @@
   "lastChangelogVersion": "1.10.0",
   "packages": [
     {
-      "source": "git:github.com/ilovepixelart/pi-code",
+      "source": "npm:pi-code",
       "extensions": [
         "extensions/background-bash.ts",
         "extensions/claude-rules.ts",
@@ -16,6 +16,7 @@
         "extensions/subagent/**",
         "extensions/web.ts"
       ]
-    }
+    },
+    "npm:pi-posthorse"
   ]
 }

@@ -1,9 +1,11 @@
 ---
 name: hyprland
-description: Run test windows on the hidden Hyprland special workspace `claude`, and interact with them where project tooling cannot. Covers the silent launch and placement check, application volume, fallback resize, capture, input, and close, gap reports, and asking the user for help such as focus. Use it before launching any app, game, GUI, browser, emulator, or other window, including through another skill, an MCP tool, a test runner, or a dev server, and whenever project tooling cannot do an interaction with a running app, even when Hyprland is not named.
+description: Only on a Hyprland desktop (`$HYPRLAND_INSTANCE_SIGNATURE` set); on any other desktop never use it. Run test windows on the hidden Hyprland special workspace `claude`, and interact with them where project tooling cannot. Covers the silent launch and placement check, application volume, fallback resize, capture, input, and close, gap reports, and asking the user for help such as focus. Use it before launching any app, game, GUI, browser, emulator, or other window, including through another skill, an MCP tool, a test runner, or a dev server, and whenever project tooling cannot do an interaction with a running app, even when Hyprland is not named.
 ---
 
 # hyprland
+
+Only on Hyprland: `[ -n "$HYPRLAND_INSTANCE_SIGNATURE" ]` must succeed. On any other desktop, stop: none of this applies.
 
 The skill has two parts:
 
