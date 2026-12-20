@@ -2,7 +2,7 @@
   "$schema": "https://pi.dev/schemas/models.schema.json",
   "providers": {
     "vega": {
-      "baseUrl": "https://vega.sentinelpi.hu/v1",
+      "baseUrl": "https://srv.sentinelpi.hu/vega/v1",
       "apiKey": "sk-vega",
       "api": "openai-completions",
       "models": [

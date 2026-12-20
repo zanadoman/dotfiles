@@ -17,6 +17,7 @@
         "extensions/web.ts"
       ]
     },
-    "npm:pi-posthorse"
+    "npm:pi-posthorse",
+    "npm:remote-pi"
   ]
 }

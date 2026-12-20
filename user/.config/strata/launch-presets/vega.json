@@ -14,6 +14,7 @@
   "engine_path": null,
   "expert_skip": null,
   "expert_vram": null,
+  "extra": {},
   "family": "qwen4-35b-a3b",
   "gpu_roles": null,
   "gpus": null,
