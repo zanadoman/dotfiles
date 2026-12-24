@@ -115,7 +115,6 @@ fzf
 gawk
 gc
 gcc
-gcc-libs
 gcr-4
 gdb
 gdb-common
@@ -299,7 +298,6 @@ libarchive
 libasan
 libassuan
 libasyncns
-libatomic
 libb2
 libblake3
 libbpf
@@ -384,7 +382,6 @@ libnm
 libnma
 libnma-common
 libnsl
-libobjc
 libogg
 libp11-kit
 libpathrs
@@ -732,7 +729,6 @@ xorgproto
 xxhash
 xz
 yay-bin
-yay-bin-debug
 yyjson
 zenity
 zeromq
